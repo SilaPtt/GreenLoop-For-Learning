@@ -1,0 +1,63 @@
+<?php 
+require 'init.php';
+require 'controller/points.php';
+head('check');
+    $points = (int) $u['points'];
+    $currentlevel = $points >= 600 ? '🌍Net Zero Hero' : ($points >= 300 ? '🌳 ต้นไม้' : ($points >= 100 ? '🌱 ต้นกล้า' : '😊 มือใหม่'));
+?>
+<div class="hero mb-4 text-center">
+    <div class="fs-1">🫂</div>
+    <h2 class="mt-2"><?= number_format($u['points'])?></h2>
+    <h2 class=""><?= $currentlevel ?></h2>
+</div>
+<div class="row g-3 justify-content-center">
+    <div class="col-6 col-lg-3">
+        <div class="card card-body text-center mt-2">
+            <span class="text-muted">✅ รีไซเคิล</span>
+            <h4 class="text-success"><?= number_format($sumRecycles['n'])?> ครั้ง</h4>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card card-body text-center mt-2">
+            <span class="text-muted">🌍 คาร์บอนที่ลดได้</span>
+            <h4 class="text-success"><?= number_format($sumRecycles['co2'])?> kgCO2e</h4>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card card-body text-center mt-2">
+            <span class="text-muted">♻️ กิโลกรัมที่รีไซเคิล</span>
+            <h4 class="text-success"><?= number_format($sumRecycles['kg'])?> กก.</h4>
+        </div>
+    </div>
+</div>
+<div class="card card-body mt-4">
+<table class="table table-stripped bg-white mt-4" id="points_table">
+    <thead>
+        <tr>
+            <th>ชื่อ</th>
+            <th>ระดับแต้ม</th>
+            <th class="text-end"></th>
+        </tr>
+    </thead>
+    <tbody>
+        <?php foreach($topUser as $i => $t): ?>
+            <?php $memberLevel = match(true) {
+                $t['points'] >= 600 => '🌍Net Zero Hero',
+                $t['points'] >= 300 => '🌳 ต้นไม้',
+                $t['points'] >= 100 => '🌱 ต้นกล้า',
+                default => '😊 มือใหม่'
+            } ?>
+            <tr class="<?= $t['id'] == $u['id'] ? 'table-success' : ''?>">
+                <td><?= e($t['name'])?></td>
+                <td><?= $memberLevel?></td>
+                <td class="text-end"><?= number_format($t['points']) ?></td>
+            </tr>
+        <?php endforeach; ?>
+    </tbody>
+</table>
+</div>
+<script>
+    $(document).ready(function() {
+        const table = $('#points_table').DataTable();
+    });
+</script>
