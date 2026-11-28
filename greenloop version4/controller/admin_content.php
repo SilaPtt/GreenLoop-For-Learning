@@ -20,7 +20,7 @@ if($_POST){
     $endAt = $_POST['end_at'];
 
     if($uId > 0 ){
-        $db->query("UPDATE contents SET title = '$title' , body = '$body' , start_at = '$startAt' , end_at = '$endAt'");
+        $db->query("UPDATE contents SET title = '$title' , body = '$body' , start_at = '$startAt' , end_at = '$endAt' where id = $uId");
     } else {
         $adminId = $admin['id'];
         $db->query("INSERT INTO contents (title , body , start_at , end_at , user_id) VALUES ('$title' , '$body' , '$startAt' , '$endAt' , $adminId )");

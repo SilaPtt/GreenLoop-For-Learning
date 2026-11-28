@@ -17,7 +17,7 @@ $u = me();
         ['assets/images/istockphoto-1414916304-612x612.jpg'],
     ];
 ?>
-<div class="carousel slide carousel-fade mt-5 shadow" id="homeCarousel" style="border-radiuse: 1.5rem; overflow-hidden;" data-bs-ride="carousel" data-bs-interval="2000" data-bs-pause="false">
+<div class="carousel slide carousel-fade mt-5 shadow" id="homeCarousel" style="border-radius: 1.5rem; overflow: hidden;" data-bs-ride="carousel" data-bs-interval="2000" data-bs-pause="false">
     <div class="carousel-indicators">
         <?php foreach($slide as $i => $s): ?>
             <button type="button" data-bs-target="#homeCarousel" data-bs-slide-to="<?= $i ?>" class="<?= $i === 0 ? 'active' : ''?>"></button>
@@ -139,9 +139,9 @@ $u = me();
                 <small class="text-muted">📅 <?= $FN['start_at'] ? date('d/m/Y H:i', strtotime($FN['start_at'])) : ''?></small>
             </div>
         </article>
-        <?php if($newContent): ?>
+        <?php if($newContents): ?>
             <div class="row mt-4">
-                <?php foreach($newContent as $index => $n): ?>
+                <?php foreach($newContents as $index => $n): ?>
                     <div class="col-md-6 col-xl-4">
                         <article class="card h-100 p-4 mb-2">
                             <div class="article-card-top d-flex justify-content-between align-items-center gap-3">

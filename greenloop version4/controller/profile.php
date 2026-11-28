@@ -5,7 +5,7 @@ $u = me();
 if(!$u) go('../login.php' , 'เข้าสู่ระบบก่อน' , 'danger');
 
 $uId = (int) $u['id'];
-$user = $db->query("SELECT pointsFROM users WHERE id = $uId");
+$user = $db->query("SELECT points FROM users WHERE id = $uId");
 
 $_SESSION['user']['points'] = $u['points'];
 
